@@ -97,7 +97,6 @@ export class ViewerToolbar extends LitElement {
     this._loading = false;
   }
 
-  // eslint-disable-next-line @typescript-eslint/class-methods-use-this -- event handler bound to template
   private readonly _onOpen = async () => {
     try {
       const res = await fetch('/api/pick-file');
@@ -115,7 +114,6 @@ export class ViewerToolbar extends LitElement {
     document.dispatchEvent(new ToggleWireframeEvent());
   };
 
-  // eslint-disable-next-line @typescript-eslint/class-methods-use-this -- event handler bound to template
   private readonly _onResetCamera = () => {
     document.dispatchEvent(new ResetCameraEvent());
   };

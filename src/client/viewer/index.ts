@@ -3,15 +3,10 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 import type { SkpModelData } from '@/common/types';
 
-// eslint-disable-next-line @typescript-eslint/init-declarations -- initialized in initViewer()
 let scene: THREE.Scene;
-// eslint-disable-next-line @typescript-eslint/init-declarations -- initialized in initViewer()
 let camera: THREE.PerspectiveCamera;
-// eslint-disable-next-line @typescript-eslint/init-declarations -- initialized in initViewer()
 let renderer: THREE.WebGLRenderer;
-// eslint-disable-next-line @typescript-eslint/init-declarations -- initialized in initViewer()
 let controls: OrbitControls;
-// eslint-disable-next-line @typescript-eslint/init-declarations -- initialized in initViewer()
 let modelGroup: THREE.Group;
 let wireframeMode = false;
 
