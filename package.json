@@ -15,6 +15,7 @@
     "typecheck": "bun check",
     "lint": "bun lint",
     "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "test": "bun test"
   },
   "devDependencies": {
