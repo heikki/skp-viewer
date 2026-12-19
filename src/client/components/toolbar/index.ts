@@ -7,6 +7,7 @@ import {
   ResetCameraEvent,
   ToggleWireframeEvent
 } from '@/common/events';
+import { trusted } from '@/common/trusted-json';
 import type { SkpModelData } from '@/common/types';
 
 @customElement('viewer-toolbar')
@@ -84,9 +85,9 @@ export class ViewerToolbar extends LitElement {
     document.addEventListener('model-load-failed', () => {
       this._loading = false;
     });
-    document.addEventListener(ModelLoadedEvent.type, ((e: ModelLoadedEvent) => {
+    document.addEventListener(ModelLoadedEvent.type, (e: ModelLoadedEvent) => {
       this._updateStats(e.data, e.path);
-    }) as EventListener);
+    });
   }
 
   private _updateStats(data: SkpModelData, path: string) {
@@ -100,7 +101,7 @@ export class ViewerToolbar extends LitElement {
   private readonly _onOpen = async () => {
     try {
       const res = await fetch('/api/pick-file');
-      const { path } = (await res.json()) as { path: string | null };
+      const { path } = trusted<{ path: string | null }>(await res.json());
       // The name comes back with ModelLoadedEvent, the one path both the picker
       // and the launch-time restore go through.
       if (path !== null) document.dispatchEvent(new OpenFileEvent(path));

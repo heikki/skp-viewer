@@ -42,12 +42,15 @@ export class ToggleGroupEvent extends Event {
   }
 }
 
+interface AppEventMap {
+  'model-loaded': ModelLoadedEvent;
+  'toggle-wireframe': ToggleWireframeEvent;
+  'reset-camera': ResetCameraEvent;
+  'open-file': OpenFileEvent;
+  'toggle-group': ToggleGroupEvent;
+}
+
 declare global {
-  interface HTMLElementEventMap {
-    'model-loaded': ModelLoadedEvent;
-    'toggle-wireframe': ToggleWireframeEvent;
-    'reset-camera': ResetCameraEvent;
-    'open-file': OpenFileEvent;
-    'toggle-group': ToggleGroupEvent;
-  }
+  interface HTMLElementEventMap extends AppEventMap {}
+  interface DocumentEventMap extends AppEventMap {}
 }

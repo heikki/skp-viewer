@@ -9,8 +9,10 @@ import {
   ToggleGroupEvent,
   ToggleWireframeEvent
 } from '@/common/events';
+import { trusted } from '@/common/trusted-json';
 import type { SkpModelData } from '@/common/types';
 
+import { LayerPanel } from './components/layer-panel';
 import {
   getCameraState,
   initViewer,
@@ -47,10 +49,10 @@ document.addEventListener(ResetCameraEvent.type, () => {
   resetCamera();
 });
 
-document.addEventListener(ToggleGroupEvent.type, ((e: ToggleGroupEvent) => {
+document.addEventListener(ToggleGroupEvent.type, (e: ToggleGroupEvent) => {
   setGroupVisibility(e.groupName, e.visible);
   debounceSaveState();
-}) as EventListener);
+});
 
 // Debounced state saving
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -66,11 +68,9 @@ async function saveState() {
   if (currentFilePath === null) return;
 
   // Collect hidden groups from layer-panel visibility
-  const layerPanel = document.getElementById('layer-panel') as HTMLElement & {
-    getVisibility?: () => Map<string, boolean>;
-  };
+  const layerPanel = document.getElementById('layer-panel');
   const hiddenGroups: string[] = [];
-  if (layerPanel.getVisibility !== undefined) {
+  if (layerPanel instanceof LayerPanel) {
     for (const [name, visible] of layerPanel.getVisibility()) {
       if (!visible) hiddenGroups.push(name);
     }
@@ -96,7 +96,7 @@ async function saveState() {
 async function loadSavedState(): Promise<ViewState | null> {
   try {
     const res = await fetch('/api/state');
-    return (await res.json()) as ViewState | null;
+    return trusted<ViewState | null>(await res.json());
   } catch {
     return null;
   }
@@ -107,9 +107,9 @@ async function openModel(path: string) {
   document.dispatchEvent(new Event('model-loading'));
   try {
     const res = await fetch(`/api/open?path=${encodeURIComponent(path)}`);
-    const data = (await res.json()) as SkpModelData;
+    const data = trusted<SkpModelData | { error: string }>(await res.json());
     if ('error' in data) {
-      console.error('Failed to load model:', (data as { error: string }).error);
+      console.error('Failed to load model:', data.error);
       document.dispatchEvent(new Event('model-load-failed'));
       return;
     }
@@ -142,9 +142,9 @@ onCameraChange(() => {
 });
 
 // Open file when user picks one via toolbar
-document.addEventListener(OpenFileEvent.type, ((e: OpenFileEvent) => {
+document.addEventListener(OpenFileEvent.type, (e: OpenFileEvent) => {
   void openModel(e.path);
-}) as EventListener);
+});
 
 // Reopen whatever was open when the app last quit, so launching lands back
 // where you left off. openModel restores the camera and hidden groups from the
@@ -153,7 +153,7 @@ document.addEventListener(OpenFileEvent.type, ((e: OpenFileEvent) => {
 async function restoreLastFile() {
   try {
     const res = await fetch('/api/last-file');
-    const { path } = (await res.json()) as { path: string | null };
+    const { path } = trusted<{ path: string | null }>(await res.json());
     if (path !== null) await openModel(path);
   } catch {
     // start with an empty viewport

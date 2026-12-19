@@ -93,9 +93,9 @@ export class LayerPanel extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    document.addEventListener(ModelLoadedEvent.type, ((e: ModelLoadedEvent) => {
+    document.addEventListener(ModelLoadedEvent.type, (e: ModelLoadedEvent) => {
       this._onModelLoaded(e.data, e.hiddenGroups);
-    }) as EventListener);
+    });
   }
 
   private _onModelLoaded(data: SkpModelData, hiddenGroups?: Set<string>) {

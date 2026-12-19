@@ -8,6 +8,7 @@ import {
   Utils
 } from 'electrobun/main';
 
+import { trusted } from '@/common/trusted-json';
 import { getTextureDir, readSkpFile } from '@/native/native-bridge';
 
 import { getSetting, openAppDb, setSetting } from './app-db';
@@ -17,10 +18,14 @@ import { enterUrl, newWindowKey, windowOnly } from './window-only';
 const resourcesDir = resolve(dirname(process.argv0), '..', 'Resources');
 let isDev = false;
 try {
-  const versionInfo = (await Bun.file(
+  const versionInfo: unknown = await Bun.file(
     join(resourcesDir, 'version.json')
-  ).json()) as { channel?: string };
-  isDev = versionInfo.channel === 'dev';
+  ).json();
+  isDev =
+    typeof versionInfo === 'object' &&
+    versionInfo !== null &&
+    'channel' in versionInfo &&
+    versionInfo.channel === 'dev';
 } catch {
   // ignore
 }
@@ -201,12 +206,19 @@ ApplicationMenu.setApplicationMenu([
 ]);
 
 // Handle menu actions
-interface ElectrobunEvent {
-  data?: { action?: string };
+function menuAction(event: unknown) {
+  if (typeof event !== 'object' || event === null || !('data' in event)) {
+    return '';
+  }
+  const { data } = event;
+  if (typeof data !== 'object' || data === null || !('action' in data)) {
+    return '';
+  }
+  return typeof data.action === 'string' ? data.action : '';
 }
 
 ApplicationMenu.on('application-menu-clicked', (event: unknown) => {
-  const action = (event as ElectrobunEvent).data?.action ?? '';
+  const action = menuAction(event);
   switch (action) {
     case 'quit':
       process.exit(0);
@@ -242,7 +254,9 @@ const defaultFrame = { x: 100, y: 100, width: 1200, height: 800 };
 let savedFrame = defaultFrame;
 try {
   const raw = getSetting('window');
-  if (raw !== null) savedFrame = JSON.parse(raw) as typeof defaultFrame;
+  if (raw !== null) {
+    savedFrame = trusted<typeof defaultFrame>(JSON.parse(raw));
+  }
 } catch {
   // use defaults
 }

@@ -104,7 +104,7 @@ function clearModel() {
     if (child instanceof THREE.Group) {
       child.traverse((c) => {
         if (c instanceof THREE.Mesh) {
-          (c.geometry as THREE.BufferGeometry).dispose();
+          if (c.geometry instanceof THREE.BufferGeometry) c.geometry.dispose();
           if (c.material instanceof THREE.Material) c.material.dispose();
         }
       });

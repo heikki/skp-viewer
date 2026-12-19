@@ -3,6 +3,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
+import { trusted } from '../../src/client/common/trusted-json';
 import type { SkpModelData } from '../../src/client/common/types';
 
 function findDylib(): string {
@@ -84,5 +85,5 @@ export function readSkpFile(filePath: string): SkpModelData {
   const jsonStr = new TextDecoder().decode(
     outBuf.subarray(0, outBuf.indexOf(0))
   );
-  return JSON.parse(jsonStr) as SkpModelData;
+  return trusted<SkpModelData>(JSON.parse(jsonStr));
 }

@@ -20,8 +20,7 @@
     "src",
     "resources/native/native-bridge.ts",
     "electrobun.config.ts",
-    "hutch.config.ts",
-    "eslint.config.js"
+    "hutch.config.ts"
   ],
   "exclude": ["node_modules"]
 }
