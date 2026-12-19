@@ -32,7 +32,6 @@ reportUnusedDisableDirectives = "error"
   "error",
   { "ts-expect-error" = "allow-with-description", "ts-ignore" = true, "ts-nocheck" = true, "ts-check" = false, "minimumDescriptionLength" = 3 }
 ]
-"@typescript-eslint/ban-tslint-comment" = "error"
 "@typescript-eslint/class-literal-property-style" = ["error", "fields"]
 "@typescript-eslint/consistent-generic-constructors" = ["error", "constructor"]
 "@typescript-eslint/consistent-indexed-object-style" = ["error", "record"]
@@ -55,10 +54,6 @@ reportUnusedDisableDirectives = "error"
 ]
 "@typescript-eslint/max-params" = ["error", { "max" = 4 }]
 "@typescript-eslint/method-signature-style" = "error"
-"@typescript-eslint/naming-convention" = [
-  "error",
-  { "selector" = "variableLike", "leadingUnderscore" = "allow", "trailingUnderscore" = "allow", "format" = ["camelCase", "PascalCase", "UPPER_CASE"] }
-]
 "@typescript-eslint/no-confusing-non-null-assertion" = "error"
 "@typescript-eslint/no-confusing-void-expression" = [
   "error",
@@ -99,7 +94,6 @@ reportUnusedDisableDirectives = "error"
   { "checksConditionals" = true, "checksSpreads" = true, "checksVoidReturn" = { "arguments" = true, "attributes" = true, "inheritedMethods" = true, "properties" = true, "returns" = true, "variables" = true } }
 ]
 "@typescript-eslint/no-misused-spread" = ["error", { "allow" = [] }]
-"@typescript-eslint/no-mixed-enums" = "error"
 "@typescript-eslint/no-namespace" = [
   "error",
   { "allowDeclarations" = false, "allowDefinitionFiles" = true }
@@ -116,12 +110,10 @@ reportUnusedDisableDirectives = "error"
   { "allowConstantLoopConditions" = true }
 ]
 "@typescript-eslint/no-unnecessary-parameter-property-assignment" = "error"
-"@typescript-eslint/no-unnecessary-qualifier" = "error"
 "@typescript-eslint/no-unnecessary-template-expression" = "error"
 "@typescript-eslint/no-unnecessary-type-arguments" = "error"
 "@typescript-eslint/no-unnecessary-type-conversion" = "error"
 "@typescript-eslint/no-unnecessary-type-parameters" = "error"
-"@typescript-eslint/no-unsafe-enum-assignment" = "error"
 "@typescript-eslint/no-unused-expressions" = [
   "error",
   { "allowShortCircuit" = true, "allowTernary" = true, "allowTaggedTemplates" = true, "enforceForJSX" = false }
@@ -139,18 +131,11 @@ reportUnusedDisableDirectives = "error"
 "@typescript-eslint/no-useless-default-assignment" = "error"
 "@typescript-eslint/no-useless-empty-export" = "error"
 "@typescript-eslint/non-nullable-type-assertion-style" = "error"
-"@typescript-eslint/only-throw-error" = [
-  "error",
-  { "allowRethrowing" = true, "allowThrowingAny" = false, "allowThrowingUnknown" = false }
-]
 "@typescript-eslint/prefer-find" = "error"
+"@typescript-eslint/promise-function-async" = "error"
 "@typescript-eslint/prefer-for-of" = "error"
 "@typescript-eslint/prefer-function-type" = "error"
 "@typescript-eslint/prefer-includes" = "error"
-"@typescript-eslint/prefer-literal-enum-member" = [
-  "error",
-  { "allowBitwiseExpressions" = true }
-]
 "@typescript-eslint/prefer-nullish-coalescing" = [
   "error",
   { "ignoreConditionalTests" = false, "ignoreMixedLogicalExpressions" = false }
@@ -190,31 +175,17 @@ reportUnusedDisableDirectives = "error"
   "error",
   { "allowDefaultCaseForExhaustiveSwitch" = false, "requireDefaultForNonUnion" = false, "considerDefaultExhaustiveForUnions" = true }
 ]
-"@typescript-eslint/triple-slash-reference" = [
-  "error",
-  { "lib" = "never", "path" = "never", "types" = "never" }
-]
 "@typescript-eslint/unbound-method" = ["error", { "ignoreStatic" = false }]
 "@typescript-eslint/unified-signatures" = [
   "error",
   { "ignoreDifferentlyNamedParameters" = false }
 ]
 "@typescript-eslint/use-unknown-in-catch-callback-variable" = "error"
-"accessor-pairs" = [
-  "error",
-  { "setWithoutGet" = true, "getWithoutSet" = false, "enforceForClassMembers" = true }
-]
 "array-callback-return" = [
   "error",
   { "allowImplicit" = false, "allowVoid" = false, "checkForEach" = false }
 ]
-"arrow-body-style" = [
-  "error",
-  "as-needed",
-  { "requireReturnForObjectLiteral" = false }
-]
 "complexity" = ["error", { "variant" = "modified", "max" = 10 }]
-"consistent-this" = ["error", "that"]
 "curly" = ["error", "multi-line"]
 "default-case-last" = "error"
 "eqeqeq" = ["error", "always", { "null" = "always" }]
@@ -227,44 +198,28 @@ reportUnusedDisableDirectives = "error"
 ]
 "max-depth" = ["error", { "max" = 5 }]
 "max-nested-callbacks" = ["error", { "max" = 3 }]
-"new-cap" = [
-  "error",
-  { "newIsCap" = true, "capIsNew" = false, "properties" = true }
-]
 "no-alert" = "error"
-"no-caller" = "error"
 "no-constant-binary-expression" = ["error", { "allowLiteralToggle" = false }]
 "no-constant-condition" = ["error", { "checkLoops" = false }]
 "no-constructor-return" = "error"
 "no-empty" = ["error", { "allowEmptyCatch" = true }]
 "no-empty-pattern" = ["error", { "allowObjectPatternsAsParameters" = false }]
 "no-eval" = "error"
-"no-extend-native" = "error"
-"no-extra-bind" = "error"
 "no-fallthrough" = ["error", { "commentPattern" = "(?i:falls?\\s?through)" }]
 "no-irregular-whitespace" = [
   "error",
   { "skipStrings" = true, "skipComments" = false, "skipRegExps" = false, "skipTemplates" = false, "skipJSXText" = false }
 ]
-"no-iterator" = "error"
-"no-labels" = ["error", { "allowLoop" = false, "allowSwitch" = false }]
-"no-lone-blocks" = "error"
 "no-lonely-if" = "error"
 "no-loop-func" = "error"
 "no-loss-of-precision" = "error"
 "no-multi-assign" = ["error", { "ignoreNonDeclaration" = false }]
-"no-multi-str" = "error"
 "no-negated-condition" = "error"
 "no-new" = "error"
 "no-new-func" = "error"
-"no-new-wrappers" = "error"
-"no-object-constructor" = "error"
-"no-octal-escape" = "error"
 "no-param-reassign" = ["error", { "props" = true }]
 "no-promise-executor-return" = ["error", { "allowVoid" = false }]
-"no-proto" = "error"
 "no-return-assign" = ["error", "except-parens"]
-"no-script-url" = "error"
 "no-self-assign" = ["error", { "props" = true }]
 "no-self-compare" = "error"
 "no-sequences" = "error"
@@ -272,14 +227,12 @@ reportUnusedDisableDirectives = "error"
 "no-unmodified-loop-condition" = "error"
 "no-unneeded-ternary" = ["error", { "defaultAssignment" = false }]
 "no-unreachable-loop" = "error"
-"no-useless-call" = "error"
 "no-useless-computed-key" = "error"
 "no-useless-concat" = "error"
 "no-useless-rename" = "error"
 "no-useless-return" = "error"
 "no-void" = ["error", { "allowAsStatement" = true }]
 "object-shorthand" = ["warn", "properties"]
-"one-var" = ["error", { "initialized" = "never" }]
 "operator-assignment" = ["error", "always"]
 "prefer-arrow-callback" = [
   "error",
@@ -290,44 +243,27 @@ reportUnusedDisableDirectives = "error"
   { "destructuring" = "all", "ignoreReadBeforeAssign" = false }
 ]
 "prefer-exponentiation-operator" = "error"
-"prefer-named-capture-group" = "error"
-"prefer-numeric-literals" = "error"
 "prefer-object-has-own" = "error"
-"prefer-object-spread" = "error"
 "prefer-regex-literals" = ["error", { "disallowRedundantWrapping" = true }]
 "prefer-template" = "error"
 "preserve-caught-error" = ["error", { "requireCatchParameter" = true }]
 "radix" = "error"
 "require-atomic-updates" = ["error", { "allowProperties" = false }]
-"symbol-description" = "error"
-"unicode-bom" = ["error", "never"]
 "use-isnan" = [
   "error",
   { "enforceForSwitchCase" = true, "enforceForIndexOf" = true }
 ]
 "valid-typeof" = ["error", { "requireStringLiterals" = true }]
 "yoda" = ["error", "never"]
-"n/handle-callback-err" = ["error", "^(err|error)$"]
-"n/no-exports-assign" = "error"
-"n/no-new-require" = "error"
-"n/no-path-concat" = "error"
-"promise/avoid-new" = "error"
 "promise/no-multiple-resolved" = "error"
-"promise/no-return-wrap" = "error"
 "promise/param-names" = "error"
 "promise/prefer-catch" = "error"
 
 # The project changes to the rules of eslint-config-love.
+# TypeScript infers the return types. bun lint does not turn this rule on, so
+# the line only records the choice.
 "@typescript-eslint/explicit-function-return-type" = "off"
-"@typescript-eslint/no-magic-numbers" = "off"
-"@typescript-eslint/no-non-null-assertion" = "off"
-"@typescript-eslint/no-unsafe-type-assertion" = "off"
-"@typescript-eslint/prefer-destructuring" = "off"
-"@typescript-eslint/promise-function-async" = "off"
-"no-console" = "off"
-"no-plusplus" = "off"
 "max-lines" = [
   "error",
   { "max" = 500, "skipBlankLines" = true, "skipComments" = true }
 ]
-"require-unicode-regexp" = "off"
