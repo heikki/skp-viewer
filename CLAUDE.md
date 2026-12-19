@@ -4,7 +4,7 @@
 
 The native library requires the SketchUp SDK framework at `resources/sdk/SketchUpAPI.framework`.
 
-Electrobun 2.x builds through Hutch, which projects the SDK into a generated, gitignored `.hutch/devkit/` sysroot instead of `node_modules`. `tsconfig.json` maps `electrobun` into it through `paths`; without the `electrobun sync` that `bun install` runs as its postinstall hook, those imports don't resolve and `tsc` fails. `build.mainProcess` stays `'bun'` (not the 2.x default of `'cottontail'`) because the app process needs `bun:ffi` and `bun:sqlite`.
+Electrobun 2.x builds through Hutch, which projects the SDK into a generated, gitignored `.hutch/devkit/` sysroot instead of `node_modules`. `tsconfig.json` maps `electrobun` into it through `paths`; without the `electrobun sync` that `bun install` runs as its postinstall hook, those imports don't resolve and `tsc` fails. `build.mainProcess` stays `'bun'` (not the 2.x default of `'cottontail'`) because the app process needs `bun:ffi` and `bun:sqlite`. Electrobun packages its own pinned Bun for that process, and a project can't choose another: electrobun 2.0.8 pins Bun 1.4.4 (`.hutch/devkit/api/shared/bun-version.ts`) and rejects `build.bunVersion`. The installed app therefore runs on 1.4.4 even when `bun` on PATH and CI are newer; check that file after each electrobun upgrade.
 
 TypeScript path aliases live only in `tsconfig.json` — Electrobun's bundler reads them from there.
 
