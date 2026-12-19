@@ -50,7 +50,9 @@ interface AppEventMap {
   'toggle-group': ToggleGroupEvent;
 }
 
+/* eslint-disable @typescript-eslint/no-empty-object-type -- the maps of the DOM take the events of the app */
 declare global {
   interface HTMLElementEventMap extends AppEventMap {}
   interface DocumentEventMap extends AppEventMap {}
 }
+/* eslint-enable @typescript-eslint/no-empty-object-type */

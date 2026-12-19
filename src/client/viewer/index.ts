@@ -59,11 +59,11 @@ export function initViewer(container: HTMLElement) {
   modelGroup = new THREE.Group();
   scene.add(modelGroup);
 
-  const onResize = () => {
+  function onResize() {
     camera.aspect = container.clientWidth / container.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
-  };
+  }
   window.addEventListener('resize', onResize);
 
   function animate() {
@@ -279,7 +279,6 @@ export function toggleWireframe() {
       child instanceof THREE.Mesh &&
       child.material instanceof THREE.MeshStandardMaterial
     ) {
-      // eslint-disable-next-line no-param-reassign -- traverse callback requires mutation
       child.material.wireframe = wireframeMode;
     }
   });
