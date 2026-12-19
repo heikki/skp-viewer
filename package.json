@@ -13,7 +13,7 @@
     "reset:install": "bash scripts/reset-install.sh",
     "postinstall": "electrobun sync",
     "typecheck": "bun check",
-    "lint": "eslint .",
+    "lint": "bun lint",
     "format": "bun fmt",
     "test": "bun test"
   },
